@@ -39,6 +39,7 @@ function Projects() {
               <h2 className="mt-3 text-2xl font-bold">{p.title}</h2>
               <p className="mt-3 text-muted-foreground">{p.text}</p>
               <div className="mt-5 flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
+              {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="mt-5 inline-block font-semibold text-accent hover:underline">View the repository</a>}
             </article>
           ))}
         </div>

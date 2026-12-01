@@ -21,12 +21,12 @@ const EDU = [
   ["PGDip", "Sustainable Project Management, Monitoring and Evaluation", "Midlands State University, Zimbabwe"],
   ["2020", "B.Sc. Honours, Computer Science", "National University of Science and Technology (NUST), Zimbabwe"],
 ];
-const EXP = [
-  ["2026", "AI annotation and evaluation fellow", "Code evaluation, fail-to-pass test writing and model-response review"],
-  ["2023", "Administrative and Finance Clerk, FHI 360", "Procurement and finance administration"],
-  ["2022–23", "Information Technology Assistant, FHI 360", "IT for offices across two provinces, 80+ users, security and backup"],
-  ["2021–22", "Information Technology Intern, FHI 360", "Azure and SharePoint administration"],
-  ["2018–19", "ICT Intern, City of Harare", "Harare"],
+const EXP: { y: string; t: string; b: string[] }[] = [
+  { y: "2026", t: "AI annotation and evaluation fellow", b: ["Code evaluation, fail-to-pass test writing, and review of model responses."] },
+  { y: "2023", t: "Administrative and Finance Clerk, FHI 360", b: ["August to December 2023. Procurement and finance administration."] },
+  { y: "2022–23", t: "Information Technology Assistant, FHI 360", b: ["July 2022 to July 2023. IT for offices across two provinces.", "Active Directory and Exchange for 80+ users, LAN/WAN and WLAN, security controls, backup and recovery, and 99%+ uptime."] },
+  { y: "2021–22", t: "Information Technology Intern, FHI 360", b: ["May 2021 to June 2022. Azure and SharePoint administration."] },
+  { y: "2018–19", t: "ICT Intern, City of Harare", b: ["November 2018 to August 2019. Supported enterprise systems, including BIQ, ERP, and EHR."] },
 ];
 const CERTS = [
   ["Neo4j Graph Data Science Certification", "Neo4j GraphAcademy · March 2026"],
@@ -37,14 +37,19 @@ function Index() {
   return (
     <main>
       <SiteNav />
-      <section className="mx-auto max-w-6xl px-5 pb-6 pt-10">
-        <p className="animate-rise text-sm font-semibold uppercase tracking-widest text-accent">Data analyst · Harare, Zimbabwe</p>
-        <h1 className="animate-rise mt-4 max-w-4xl text-5xl font-bold md:text-7xl">I build <span className="text-primary">graph-powered</span> data products.</h1>
-        <p className="animate-rise mt-6 max-w-2xl text-lg text-muted-foreground">I turn connected data into decisions: supply-chain risk networks, research chatbots grounded in knowledge graphs, and recommenders that learn from relationships.</p>
-        <div className="animate-rise mt-8 flex flex-wrap gap-3">
-          <Link to="/projects" className="rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:bg-accent">View projects</Link>
-          <a href="#ask" className="rounded-full border-2 border-foreground px-6 py-3 font-semibold transition hover:border-primary hover:text-accent">Ask about me</a>
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-6 pt-10 md:grid-cols-[1fr_auto]">
+        <div>
+          <p className="animate-rise text-sm font-semibold uppercase tracking-widest text-accent">Data analyst · Harare, Zimbabwe</p>
+          <h1 className="animate-rise mt-4 max-w-4xl text-5xl font-bold md:text-7xl">I build <span className="text-primary">graph-powered</span> data products.</h1>
+          <p className="animate-rise mt-6 max-w-2xl text-lg text-muted-foreground">I turn connected data into decisions: supply-chain risk networks, research chatbots grounded in knowledge graphs, and recommenders that learn from relationships.</p>
+          <div className="animate-rise mt-8 flex flex-wrap gap-3">
+            <a href="mailto:bnkomo984@gmail.com" className="rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:bg-accent">Email me</a>
+            <a href="/Bekithemba_Nkomo_Resume.pdf" download className="rounded-full border-2 border-foreground px-6 py-3 font-semibold transition hover:border-primary hover:text-accent">Download resume</a>
+            <Link to="/projects" className="rounded-full border-2 border-foreground px-6 py-3 font-semibold transition hover:border-primary hover:text-accent">View projects</Link>
+            <a href="#ask" className="rounded-full border-2 border-foreground px-6 py-3 font-semibold transition hover:border-primary hover:text-accent">Ask about me</a>
+          </div>
         </div>
+        <img src="/bekithemba.jpg" alt="Bekithemba Nkomo" width={288} height={288} className="mx-auto h-56 w-56 rounded-full object-cover object-[center_18%] shadow-card ring-4 ring-background md:h-72 md:w-72" />
       </section>
 
       <section className="mx-auto max-w-6xl px-5">
@@ -70,23 +75,29 @@ function Index() {
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
           {SKILLS.map((s) => (
-            <div key={s.h}><h3 className="text-base font-bold">{s.h}</h3><div className="mt-2 flex flex-wrap gap-1.5">{s.i.map((t) => <span key={t} className="tag">{t}</span>)}</div></div>
+            <div key={s.h}><h3 className="text-base font-bold">{s.h}</h3><p className="mt-2 text-sm text-muted-foreground">{s.e}</p><div className="mt-2 flex flex-wrap gap-1.5">{s.i.map((t) => <span key={t} className="tag">{t}</span>)}</div></div>
           ))}
         </div>
       </section>
 
-      <section className="bg-ink">
+      <section id="background" className="bg-ink">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-3">
-          {[["Education", EDU], ["Experience", EXP]].map(([title, rows]) => (
-            <div key={title as string} className={title === "Experience" ? "md:col-span-2" : ""}>
-              <h2 className="text-3xl font-bold">{title as string}</h2>
-              <ol className="mt-6 space-y-5">
-                {(rows as string[][]).map(([y, t, d]) => (
-                  <li key={t} className="grid grid-cols-[5rem_1fr] gap-3"><span className="font-display text-primary">{y}</span><div><p className="font-semibold">{t}</p><p className="text-sm opacity-70">{d}</p></div></li>
-                ))}
-              </ol>
-            </div>
-          ))}
+          <div>
+            <h2 className="text-3xl font-bold">Education</h2>
+            <ol className="mt-6 space-y-5">
+              {EDU.map(([y, t, d]) => (
+                <li key={t} className="grid grid-cols-[5rem_1fr] gap-3"><span className="font-display text-primary">{y}</span><div><p className="font-semibold">{t}</p><p className="text-sm opacity-70">{d}</p></div></li>
+              ))}
+            </ol>
+          </div>
+          <div className="md:col-span-2">
+            <h2 className="text-3xl font-bold">Experience</h2>
+            <ol className="mt-6 space-y-6">
+              {EXP.map((job) => (
+                <li key={job.t} className="grid grid-cols-[5rem_1fr] gap-3"><span className="font-display text-primary">{job.y}</span><div><p className="font-semibold">{job.t}</p><ul className="mt-1 space-y-1 text-sm opacity-70">{job.b.map((line) => <li key={line}>{line}</li>)}</ul></div></li>
+              ))}
+            </ol>
+          </div>
           <div className="md:col-span-3">
             <h2 className="text-3xl font-bold">Certifications</h2>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -108,6 +119,7 @@ function Index() {
           <p className="mt-4 opacity-70">Open to data analytics, data product and product owner roles, in Zimbabwe or remote.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="mailto:bnkomo984@gmail.com" className="rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-accent">bnkomo984@gmail.com</a>
+            <a href="/Bekithemba_Nkomo_Resume.pdf" download className="rounded-full border-2 border-secondary-foreground/40 px-6 py-3 font-semibold hover:border-primary">Download resume</a>
             <a href="https://linkedin.com/in/bekithemba-nkomo-da" target="_blank" rel="noreferrer" className="rounded-full border-2 border-secondary-foreground/40 px-6 py-3 font-semibold hover:border-primary">LinkedIn</a>
             <a href="https://github.com/bexavi" target="_blank" rel="noreferrer" className="rounded-full border-2 border-secondary-foreground/40 px-6 py-3 font-semibold hover:border-primary">GitHub</a>
           </div>

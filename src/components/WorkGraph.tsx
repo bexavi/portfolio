@@ -2,8 +2,8 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { PROJECTS } from "@/data/profile";
 
-const W = 1000, H = 460;
-const ANCHORS: [number, number][] = [[160, 200], [400, 300], [620, 160], [860, 290]];
+const W = 1000, H = 520;
+const ANCHORS: [number, number][] = [[140, 140], [380, 270], [610, 120], [880, 210], [780, 440], [220, 440], [500, 440]];
 
 export function WorkGraph() {
   const navigate = useNavigate();

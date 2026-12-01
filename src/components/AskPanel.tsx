@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-const SUGGESTIONS = ["What have you built with Neo4j?", "Are you open to remote roles?", "Where did you study?", "What's your experience with RAG?"];
+const SUGGESTIONS = ["What projects have you worked on?", "What is SmartPark?", "Tell me about the disaster project", "What have you built with Neo4j?", "Are you open to remote roles?", "Where did you study?"];
 
 type Source = { title: string; href: string };
 

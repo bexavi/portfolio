@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createOpenAI } from "@ai-sdk/openai";
 import { streamText } from "ai";
-import { retrieve } from "@/lib/retrieve";
+import { answerFromProfile, retrieve } from "@/lib/retrieve";
 import { createLovableAiGatewayRunIdFetch, getLovableAiGatewayRunId } from "@/lib/ai/run-id";
 
 export const Route = createFileRoute("/api/ask")({
@@ -12,7 +12,12 @@ export const Route = createFileRoute("/api/ask")({
         const question = typeof body.question === "string" ? body.question.trim().slice(0, 500) : "";
         if (!question) return Response.json({ error: "Please type a question." }, { status: 400 });
         const apiKey = process.env["LOVABLE_API_KEY"];
-        if (!apiKey) return Response.json({ error: "The assistant is not configured." }, { status: 500 });
+        if (!apiKey) {
+          const grounded = answerFromProfile(question);
+          const headers = new Headers({ "Content-Type": "text/plain; charset=utf-8" });
+          headers.set("X-Sources", encodeURIComponent(JSON.stringify(grounded.sources.map((p) => ({ title: p.title, href: p.href })))));
+          return new Response(grounded.text, { status: 200, headers });
+        }
 
         const passages = retrieve(question);
         const context = passages.map((p, i) => `[${i + 1}] ${p.title}: ${p.say}`).join("\n");
